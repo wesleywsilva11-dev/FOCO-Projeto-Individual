@@ -1,0 +1,160 @@
+{
+  "info": {
+    "_postman_id": "16849499-d5e3-4f25-8f81-29d5ac86850e",
+    "name": "Foco - API de estudos",
+    "description": "API utilizada: mockapi.io (API própria do projeto Foco)  \nEndpoint utilizado: /estudos  \nURL base: [https://6b07740858419b87a4384018.mockapi.io/estudos](https://6b07740858419b87a4384018.mockapi.io/estudos)\n\n1. MÉTODOS DISPONÍVEIS  \n    GET /estudos: retorna a lista de estudos cadastrados.  \n    GET /estudos/{id}: retorna um estudo específico pelo ID.  \n    POST /estudos: cria um estudo e retorna os dados do estudo criado.  \n    PUT /estudos/{id}: atualiza um estudo pelo ID, enviando o objeto completo (o mockapi.io não aceita PATCH).  \n    DELETE /estudos/{id}: exclui um estudo pelo ID.\n    \n2. RESULTADOS DOS TESTES  \n    GET /estudos: 200 OK. Retornou a lista de estudos em JSON.  \n    GET /estudos/1: 200 OK. Retornou o estudo de ID 1 em JSON.  \n    POST /estudos: 201 Created. Retornou o estudo criado, com o ID gerado.  \n    PUT /estudos/1: 200 OK. Retornou o estudo atualizado.  \n    DELETE /estudos/1: 200 OK. Retornou o estudo\n    \n3. CENÁRIO DE ERRO\n    \n\nGET /estudos/9999: 404 Not Found. O ID não existe, e a API retornou erro HTTP. No front-end, por isso, é preciso verificar resposta.ok antes de usar os dados.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58165143",
+    "_collection_link": "https://go.postman.co/collection/58165143-16849499-d5e3-4f25-8f81-29d5ac86850e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Listar estudos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://6b07740858419b87a4384018.mockapi.io/estudos",
+          "protocol": "https",
+          "host": [
+            "6b07740858419b87a4384018",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "estudos"
+          ]
+        },
+        "description": "Retorna a lista com todos os estudos cadastrados."
+      },
+      "response": []
+    },
+    {
+      "name": "Busca estudo por id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://6b07740858419b87a4384018.mockapi.io/estudos/3",
+          "protocol": "https",
+          "host": [
+            "6b07740858419b87a4384018",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "estudos",
+            "3"
+          ]
+        },
+        "description": "retorna um estudo específico pelo ID."
+      },
+      "response": []
+    },
+    {
+      "name": "Cria um estudo",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"assunto\": \"assunto2\",\r\n  \"materia\": \"materia2\",\r\n  \"horasPlanejadas\": 47,\r\n  \"horasEstudadas\": 22,\r\n  \"prazo\": \"2026-12-20\",\r\n  \"status\": \"status2\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://6b07740858419b87a4384018.mockapi.io/estudos",
+          "protocol": "https",
+          "host": [
+            "6b07740858419b87a4384018",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "estudos"
+          ]
+        },
+        "description": "cria um estudo e retorna os dados do estudo criado."
+      },
+      "response": []
+    },
+    {
+      "name": "atualiza estudo",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"assunto\": \"assunto3\",\r\n  \"materia\": \"materia3\",\r\n  \"horasPlanejadas\": 10,\r\n  \"horasEstudadas\": 3,\r\n  \"prazo\": \"2026-12-20\",\r\n  \"status\": \"status3\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://6b07740858419b87a4384018.mockapi.io/estudos/3",
+          "protocol": "https",
+          "host": [
+            "6b07740858419b87a4384018",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "estudos",
+            "3"
+          ]
+        },
+        "description": "atualiza um estudo pelo ID, enviando o objeto completo (o mockapi.io não aceita PATCH)."
+      },
+      "response": []
+    },
+    {
+      "name": "Exclui estudo",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://6b07740858419b87a4384018.mockapi.io/estudos/3",
+          "protocol": "https",
+          "host": [
+            "6b07740858419b87a4384018",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "estudos",
+            "3"
+          ]
+        },
+        "description": "Exclui um estudo por ID."
+      },
+      "response": []
+    },
+    {
+      "name": "Busca um produto inexistente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://6b07740858419b87a4384018.mockapi.io/estudos/9999",
+          "protocol": "https",
+          "host": [
+            "6b07740858419b87a4384018",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "estudos",
+            "9999"
+          ]
+        },
+        "description": "Busca um estudo inexistente e retorna o código 404 Not Found"
+      },
+      "response": []
+    }
+  ]
+}
