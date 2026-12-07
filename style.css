@@ -1,0 +1,386 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #FAF7F2;
+    color: #333;
+}
+
+
+/* CABEÇALHO */
+
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 35px;
+    background-color: white;
+    
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #333;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 40px;
+}
+
+.botoes-topo {
+    display: flex;
+    gap: 10px;
+}
+
+
+/* BOTÕES */
+
+.botao-principal {
+    background-color: #4F46E5;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.botao-secundario {
+    background-color: white;
+    color: #333;
+    border: 1px solid #ddd;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button {
+    border-radius: 8px;
+}
+
+button:hover {
+    opacity: 0.7;
+}
+
+
+/* ESTRUTURA DA PÁGINA */
+
+.estrutura-pagina {
+    display: flex;
+    min-height: 80vh;
+}
+
+
+/* BARRA LATERAL */
+
+.barra-lateral {
+    width: 230px;
+    padding: 30px 25px;
+    background-color: white;
+}
+
+.barra-lateral section {
+    margin-bottom: 30px;
+}
+
+.barra-lateral h2 {
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.item-lateral {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 5px;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* TODOS */
+
+.item-lateral[data-status=""] {
+    background-color: #FAF7F2;
+    color: #333;
+}
+
+/* A ESTUDAR - AZUL */
+
+.item-lateral[data-status="A estudar"] {
+    background-color: #E3F0FF;
+    color: #2670BD;
+    font-weight: bold;
+}
+
+/* ESTUDANDO - ROXO */
+
+.item-lateral[data-status="Estudando"] {
+    background-color: #EEE7FF;
+    color: #7046BD;
+    font-weight: bold;
+}
+
+/* REVISANDO - AMARELO */
+
+.item-lateral[data-status="Revisando"] {
+    background-color: #FFF5D9;
+    color: #7A4A00;
+    font-weight: bold;
+
+}
+
+/* CONCLUÍDO - VERDE */
+
+.item-lateral[data-status="Concluído"] {
+    background-color: #E2F5E9;
+    color: #27834C;
+    font-weight: bold;
+}
+
+/* NOVO ESTUDO */
+
+.btn-novo-estudo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 5px;
+    background-color: #E4E2FB;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #3730A3;
+    cursor: pointer;
+}
+
+
+/* CONTEÚDO PRINCIPAL */
+
+.conteudo {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.coluna-estudos {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+
+/* FORMULÁRIO */
+
+.formulario {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+}
+
+.formulario h2 {
+    margin-bottom: 20px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+    flex: 1;
+    min-width: 0;
+}
+
+.campo input,
+.campo select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.linha {
+    display: flex;
+    gap: 15px;
+}
+
+#msg-erro {
+    color: red;
+    margin-bottom: 10px;
+}
+
+
+/* RESUMO DO PROGRESSO */
+
+.resumo {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 25px;
+    background-color: white;
+    border-radius: 12px;
+}
+
+.anel {
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: conic-gradient(
+        #6758d8 var(--pct, 0%),
+        #ddd var(--pct, 0%)
+    );
+    position: relative;
+}
+
+.anel::before {
+    content: "";
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    background-color: white;
+    border-radius: 50%;
+}
+
+.anel span {
+    position: relative;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.info-resumo h2 {
+    margin-bottom: 10px;
+}
+
+.info-resumo p {
+    margin-bottom: 8px;
+    color: #888;
+}
+
+
+/* FILTROS */
+
+.filtros {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filtros select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+
+/* LISTA DE ESTUDOS */
+
+#lista-estudos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 15px;
+}
+
+#lista-vazia {
+    color: #888;
+    padding: 15px 0;
+}
+
+.cartao-estudo {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+}
+
+.cartao-estudo h3 {
+    margin-bottom: 12px;
+}
+
+.cartao-estudo p {
+    margin-bottom: 8px;
+    color: #777;
+}
+
+
+/* RODAPÉ */
+
+.rodape {
+    background-color: white;
+    padding: 20px;
+    text-align: center;
+    color: #888;
+    border-top: 1px solid #ddd;
+}
+
+
+/* CELULAR */
+
+@media (max-width: 768px) {
+
+    .estrutura-pagina {
+        flex-direction: column;
+    }
+
+    .barra-lateral {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .linha {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .filtros {
+        flex-wrap: wrap;
+    }
+
+    .filtros select {
+        width: 100%;
+    }
+
+    .resumo {
+        flex-wrap: wrap;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .topo {
+        padding: 15px;
+    }
+
+    .conteudo {
+        padding: 15px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .botoes-topo {
+        gap: 5px;
+    }
+
+}

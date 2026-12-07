@@ -1,71 +1,82 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Foco - Organize seus estudos</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>Foco | Organizador de estudos</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <header class="topo">
-        <a class="marca" href="index.html">
-            <img src="img/icone.svg" alt="" width="44" height="44">
+        <a href="index.html" class="logo">
+            <img src="img/Ícone de Radar Azul Minimalista (1).png" alt="Logo Foco">
             <span>Foco</span>
         </a>
 
-        <div class="btn-acesso">
-            <button type="button" class="botao-contorno" id="btn-entrar">Entrar</button>
-            <button type="button" class="botao-principal" id="btn-criar">Criar conta</button>
+        <div class="botoes-topo">
+            <button type="button" class="botao-secundario" id="btn-entrar">
+                Entrar
+            </button>
+
+            <button type="button" class="botao-principal" id="btn-criar-conta">
+                Criar conta
+            </button>
         </div>
     </header>
 
     <div class="estrutura-pagina">
         <aside class="barra-lateral">
-            <nav class="navegacao">
-                <h2 class="titulo-lateral">Ir para</h2>
-                <button type="button" id="novo-estudo" class="item-lateral item-destaque">+ Novo estudo</button>
-            </nav>
+            <section>
+                <h2>Ir para</h2>
 
-            <section class="filtro-status">
-                <h2 class="titulo-status">Status</h2>
+                <button type="button" id="btn-novo-estudo" class="btn-novo-estudo">
+                    + Novo estudo
+                </button>
+            </section>
 
-                <button type="button" class="item-lateral" data-status="">Todos
-                    <span class="quantidade" id="cont-todos">0</span>
+            <section>
+                <h2>Status</h2>
+
+                <button type="button" class="item-lateral" data-status="">
+                    Todos <span id="cont-todos">0</span>
                 </button>
 
-                <button type="button" class="item-lateral" data-status="A estudar">A estudar
-                    <span class="quantidade" id="cont-a-estudar">0</span>
+                <button type="button" class="item-lateral" data-status="A estudar">
+                    A estudar <span id="cont-a-estudar">0</span>
                 </button>
 
-                <button type="button" class="item-lateral" data-status="Estudando">Estudando
-                    <span class="quantidade" id="cont-estudando">0</span>
+                <button type="button" class="item-lateral" data-status="Estudando">
+                    Estudando <span id="cont-estudando">0</span>
                 </button>
 
-                <button type="button" class="item-lateral" data-status="Revisando">Revisando
-                    <span class="quantidade" id="cont-revisando">0</span>
+                <button type="button" class="item-lateral" data-status="Revisando">
+                    Revisando <span id="cont-revisando">0</span>
                 </button>
 
-                <button type="button" class="item-lateral" data-status="Concluído">Concluído
-                    <span class="quantidade" id="cont-concluido">0</span>
+                <button type="button" class="item-lateral" data-status="Concluído">
+                    Concluído <span id="cont-concluido">0</span>
                 </button>
             </section>
         </aside>
 
-        <main class="conteudo-principal">
-            <section id="novo" class="formulario-estudo">
-                <h2>Crie um novo estudo</h2>
+        <main class="conteudo">
+            <section id="novo" class="formulario" hidden>
+
+                <h2>O que você vai estudar hoje?</h2>
 
                 <form id="form-estudo">
+
                     <input type="hidden" id="id-estudo">
 
-                    <div class="campo-formulario">
+                    <div class="campo">
                         <label for="assunto">Assunto</label>
                         <input type="text" id="assunto" placeholder="Ex.: Fetch e async/await" required>
                     </div>
 
-                    <div class="campo-formulario">
+                    <div class="campo">
                         <label for="materia">Matéria</label>
                         <select id="materia" required>
                             <option value="">Selecione...</option>
@@ -78,25 +89,26 @@
                         </select>
                     </div>
 
-                    <div class="linha-campos">
-                        <div class="campo-formulario">
+                    <div class="linha">
+                        <div class="campo">
                             <label for="horas-planejadas">Horas planejadas</label>
-                            <input type="number" id="horas-planejadas" min="0" placeholder="Ex.: 10" required>
+                            <input type="number" id="horas-planejadas" min="0" step="0.5" placeholder="Ex.: 10"
+                                required>
                         </div>
 
-                        <div class="campo-formulario">
+                        <div class="campo">
                             <label for="horas-estudadas">Horas estudadas</label>
-                            <input type="number" id="horas-estudadas" min="0" placeholder="Ex.: 3" required>
+                            <input type="number" id="horas-estudadas" min="0" step="0.5" placeholder="Ex.: 3" required>
                         </div>
                     </div>
 
-                    <div class="linha-campos">
-                        <div class="campo-formulario">
+                    <div class="linha">
+                        <div class="campo">
                             <label for="prazo">Prazo</label>
                             <input type="date" id="prazo" required>
                         </div>
 
-                        <div class="campo-formulario">
+                        <div class="campo">
                             <label for="status">Status</label>
                             <select id="status" required>
                                 <option value="A estudar">A estudar</option>
@@ -107,19 +119,64 @@
                         </div>
                     </div>
 
-                    <p id="msg-erro" class="mensagem-erro"></p>
+                    <p id="msg-erro"></p>
 
                     <button type="submit" id="btn-salvar" class="botao-principal">
                         Salvar estudo
                     </button>
 
-                    <button type="button" id="btn-cancelar" class="botao-contorno">
+                    <button type="button" id="btn-cancelar" class="botao-secundario" hidden>
                         Cancelar
                     </button>
                 </form>
             </section>
+
+            <div class="coluna-estudos">
+                <section id="progresso" class="resumo">
+                    <div class="anel" id="anel">
+                        <span id="resumo-pct">0%</span>
+                    </div>
+
+                    <div class="info-resumo">
+                        <h2>Seu progresso</h2>
+
+                        <p id="resumo-horas">0 h estudadas de 0 h planejadas</p>
+
+                        <p><span id="resumo-total">0</span> assuntos cadastrados</p>
+                    </div>
+                </section>
+
+                <section id="meus-estudos">
+
+                    <h2>Meus estudos</h2>
+
+                    <div class="filtros">
+                        <label for="filtro-materia">Filtrar por matéria</label>
+                        <select id="filtro-materia">
+                            <option value="">Todas</option>
+                            <option value="Programação">Programação</option>
+                            <option value="Banco de dados">Banco de dados</option>
+                            <option value="Redes">Redes</option>
+                            <option value="Sistemas Operacionais">Sistemas Operacionais</option>
+                            <option value="Inglês">Inglês</option>
+                            <option value="Outras">Outras</option>
+                        </select>
+
+                        <button type="button" id="btn-filtrar" class="botao-principal">Filtrar</button>
+
+                        <button type="button" id="btn-limpar" class="botao-secundario">Limpar</button>
+                    </div>
+
+                    <p id="lista-vazia">Nenhum estudo cadastrado ainda. Que tal começar por um?</p>
+                    <div id="lista-estudos"></div>
+                </section>
+            </div>
         </main>
     </div>
+
+    <footer class="rodape">
+        <p>Foco · Projeto individual · Técnico em Informática para Internet</p>
+    </footer>
 </body>
 
 </html>
