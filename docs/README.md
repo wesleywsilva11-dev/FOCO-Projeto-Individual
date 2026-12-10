@@ -40,7 +40,6 @@ Recurso no mockapi.io: `estudos`
 ## Links
 
 - **API (mockapi.io):** https://6b07740858419b87a4384018.mockapi.io/estudos
-- **Repositório:** https://github.com/wesleywsilva11-dev/FOCO-Projeto-Individual.git
 
 ## Como abrir
 
