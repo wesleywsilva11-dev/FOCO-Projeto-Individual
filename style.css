@@ -19,7 +19,7 @@ body {
     align-items: center;
     padding: 20px 35px;
     background-color: white;
-    
+
 }
 
 .logo {
@@ -70,6 +70,26 @@ button:hover {
     opacity: 0.7;
 }
 
+/* BOTÃO EDITAR */
+.botao-editar {
+    background-color: white;
+    color: #3730A3;
+    border: 1px solid #C9C5F0;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* BOTÃO EXCLUIR */
+.botao-excluir {
+    background-color: white;
+    color: #9B2C25;
+    border: 1px solid #E3C3C0;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
 
 /* ESTRUTURA DA PÁGINA */
 
@@ -110,46 +130,6 @@ button:hover {
     cursor: pointer;
 }
 
-/* TODOS */
-
-.item-lateral[data-status=""] {
-    background-color: #FAF7F2;
-    color: #333;
-}
-
-/* A ESTUDAR - AZUL */
-
-.item-lateral[data-status="A estudar"] {
-    background-color: #E3F0FF;
-    color: #2670BD;
-    font-weight: bold;
-}
-
-/* ESTUDANDO - ROXO */
-
-.item-lateral[data-status="Estudando"] {
-    background-color: #EEE7FF;
-    color: #7046BD;
-    font-weight: bold;
-}
-
-/* REVISANDO - AMARELO */
-
-.item-lateral[data-status="Revisando"] {
-    background-color: #FFF5D9;
-    color: #7A4A00;
-    font-weight: bold;
-
-}
-
-/* CONCLUÍDO - VERDE */
-
-.item-lateral[data-status="Concluído"] {
-    background-color: #E2F5E9;
-    color: #27834C;
-    font-weight: bold;
-}
-
 /* NOVO ESTUDO */
 
 .btn-novo-estudo {
@@ -159,12 +139,10 @@ button:hover {
     width: 100%;
     padding: 12px;
     margin-bottom: 5px;
-    background-color: #E4E2FB;
-    border: none;
+    background-color: transparent;
+    border: 1px solid transparent;
     border-radius: 8px;
-    font-size: 15px;
-    font-weight: bold;
-    color: #3730A3;
+    text-align: left;
     cursor: pointer;
 }
 
@@ -243,10 +221,8 @@ button:hover {
     justify-content: center;
     align-items: center;
     border-radius: 50%;
-    background: conic-gradient(
-        #6758d8 var(--pct, 0%),
-        #ddd var(--pct, 0%)
-    );
+    background: conic-gradient(#6758d8 var(--pct, 0%),
+            #ddd var(--pct, 0%));
     position: relative;
 }
 
@@ -308,7 +284,7 @@ button:hover {
     background-color: white;
     padding: 20px;
     border-radius: 12px;
-    border: 1px solid #ddd;
+
 }
 
 .cartao-estudo h3 {
@@ -328,7 +304,6 @@ button:hover {
     padding: 20px;
     text-align: center;
     color: #888;
-    border-top: 1px solid #ddd;
 }
 
 
